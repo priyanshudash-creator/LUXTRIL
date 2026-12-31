@@ -1,0 +1,842 @@
+/* =========================================================================
+   NIGHT / DAY MODE TOGGLE & DAY MODE (Ivory Alabaster & Antique Gold)
+   Night mode (default): Official LUXTRIL Black & Gold UI from tokens/global/pages.
+   ========================================================================= */
+
+/* --- Compact Jewel Night / Day Icon Button --- */
+.mode-icon-btn {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(245, 203, 87, 0.48);
+  background: radial-gradient(
+    circle at 32% 28%,
+    #2b2312 0%,
+    #110e08 68%,
+    #090704 100%
+  );
+  color: var(--gold-champagne);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52),
+    0 0 12px rgba(212, 165, 45, 0.14),
+    inset 0 1px 0 rgba(255, 232, 166, 0.3);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease),
+    background 0.3s var(--ease), color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.mode-icon-btn svg {
+  transition: transform 0.42s var(--ease);
+}
+
+.mode-icon-btn:hover {
+  background: linear-gradient(145deg, #fff1c2 0%, #f5cb57 42%, #c99722 100%);
+  border-color: rgba(255, 248, 222, 0.92);
+  color: #080704;
+  transform: translateY(-1px) scale(1.08);
+  box-shadow: 0 6px 18px rgba(245, 203, 87, 0.4),
+    inset 0 1px 0 rgba(255, 255, 245, 0.85);
+}
+
+.mode-icon-btn:hover svg {
+  transform: rotate(45deg);
+}
+
+.mode-icon-btn:active {
+  transform: scale(0.94);
+}
+
+.header-actions {
+  gap: 10px;
+}
+
+@media (max-width: 1180px) {
+  .site-nav {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .nav-link {
+    padding: 7px 11px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 980px) {
+  .mode-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .mode-icon-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* =========================================================================
+   DAY MODE (Luxury Ivory Alabaster & Antique Brushed Gold)
+   ========================================================================= */
+:root[data-mode='day'] {
+  color-scheme: light;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f5ee;
+  --bg-card: #f2ede3;
+  --bg-elevated: #ece5d6;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #15120d;
+  --text-secondary: #4a4439;
+  --text-muted: #6c6354;
+
+  --gold: #b8861a;
+  --gold-bright: #9a6e10;
+  --gold-champagne: #7c5607;
+  --gold-muted: #9e8245;
+  --border-gold: #dcc694;
+  --border-subtle: rgba(21, 18, 13, 0.1);
+  --border-strong: rgba(154, 110, 16, 0.42);
+  --gold-tint: rgba(184, 134, 26, 0.08);
+  --gold-tint-hover: rgba(184, 134, 26, 0.14);
+}
+
+:root[data-mode='day'] * {
+  scrollbar-color: rgba(184, 134, 26, 0.52) #f5f1e8;
+}
+
+:root[data-mode='day'] ::-webkit-scrollbar-track,
+:root[data-mode='day'] ::-webkit-scrollbar-corner {
+  background-color: #f5f1e8;
+}
+
+:root[data-mode='day'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4a52d 0%, #9a6e10 100%);
+  border-color: #f5f1e8;
+}
+
+:root[data-mode='day'] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #b8861a 0%, #7c5607 100%);
+}
+
+:root[data-mode='day'] ::selection {
+  background-color: #d4a52d;
+  color: #ffffff;
+}
+
+/* Compact Jewel Button on Day */
+:root[data-mode='day'] .mode-icon-btn {
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f3ebd7 100%);
+  border-color: rgba(154, 110, 16, 0.44);
+  color: #7c5607;
+  box-shadow: 0 3px 12px rgba(21, 18, 13, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root[data-mode='day'] .mode-icon-btn:hover {
+  background: linear-gradient(145deg, #1d1810 0%, #090806 100%);
+  border-color: rgba(184, 134, 26, 0.72);
+  color: #ffe49a;
+  box-shadow: 0 6px 18px rgba(21, 18, 13, 0.22);
+}
+
+:root[data-mode='day'] .mode-icon-btn:hover svg {
+  transform: rotate(-16deg);
+}
+
+/* Topline & Header on Day */
+:root[data-mode='day'] .topline {
+  background: linear-gradient(90deg, #f8f5ee 0%, #f1ebdd 50%, #f8f5ee 100%);
+  border-bottom: 1px solid rgba(184, 134, 26, 0.24);
+  color: #4a4439;
+}
+
+:root[data-mode='day'] .topline-live-badge {
+  background: rgba(184, 134, 26, 0.12);
+  border-color: rgba(154, 110, 16, 0.36);
+}
+
+:root[data-mode='day'] .topline-live-tag {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .topline-live-text,
+:root[data-mode='day'] .topline-live-badge::after,
+:root[data-mode='day'] .topline-location {
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .topline-location strong {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .topline-note {
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .site-header {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(21, 18, 13, 0.09);
+  box-shadow: 0 4px 24px rgba(21, 18, 13, 0.04);
+}
+
+:root[data-mode='day'] .brand-wordmark {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .brand-sub {
+  color: #6c6354;
+}
+
+:root[data-mode='day'] .site-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 235, 0.92) 0%,
+    rgba(240, 233, 218, 0.88) 100%
+  );
+  border-color: rgba(154, 110, 16, 0.24);
+  box-shadow: 0 6px 20px rgba(21, 18, 13, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+:root[data-mode='day'] .nav-link {
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .nav-link:hover {
+  color: #15120d;
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(154, 110, 16, 0.18);
+}
+
+:root[data-mode='day'] .nav-link.active {
+  color: #7c5607;
+  background: linear-gradient(180deg, #ffffff 0%, #f9f3e4 100%);
+  border-color: rgba(154, 110, 16, 0.44);
+  box-shadow: 0 3px 10px rgba(21, 18, 13, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+:root[data-mode='day'] .nav-link::after {
+  background: linear-gradient(90deg, transparent, #9a6e10, transparent);
+  box-shadow: none;
+}
+
+:root[data-mode='day'] .header-cta {
+  background: rgba(184, 134, 26, 0.32);
+  box-shadow: 0 8px 20px rgba(21, 18, 13, 0.14);
+}
+
+:root[data-mode='day'] .header-cta-inner {
+  background: linear-gradient(135deg, #1d1810 0%, #0b0905 60%, #171209 100%);
+}
+
+:root[data-mode='day'] .header-cta-label {
+  color: #ffe49a;
+}
+
+:root[data-mode='day'] .mobile-menu-btn {
+  border-color: rgba(154, 110, 16, 0.42);
+  color: #15120d;
+  background: #faf8f3;
+}
+
+/* Mobile Drawer on Day (solid opaque) */
+:root[data-mode='day'] .mobile-drawer {
+  background: #ffffff;
+  background-color: #ffffff;
+  z-index: 80;
+  border-top-color: rgba(184, 134, 26, 0.34);
+  box-shadow: 0 24px 60px rgba(21, 18, 13, 0.14);
+}
+
+:root[data-mode='day'] .mobile-drawer-glow {
+  opacity: 0.3;
+}
+
+:root[data-mode='day'] .mobile-nav-row {
+  background: #ffffff;
+  border-color: rgba(21, 18, 13, 0.08);
+}
+
+:root[data-mode='day'] .mobile-nav-row.active {
+  background: linear-gradient(90deg, rgba(184, 134, 26, 0.16) 0%, rgba(184, 134, 26, 0.04) 100%);
+  border-color: rgba(154, 110, 16, 0.48);
+  border-left-color: #9a6e10;
+}
+
+:root[data-mode='day'] .mobile-nav-label {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .mobile-nav-row.active .mobile-nav-label {
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .mobile-nav-hint {
+  color: #6c6354;
+}
+
+:root[data-mode='day'] .mobile-quick-pill {
+  background: #f6f2e9;
+  border-color: rgba(21, 18, 13, 0.12);
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .mobile-wa-link {
+  background: #ffffff;
+  border-color: rgba(154, 110, 16, 0.38);
+  color: #15120d;
+}
+
+/* Typography & Shimmers on Day */
+:root[data-mode='day'] .display-xl em,
+:root[data-mode='day'] .display-lg em,
+:root[data-mode='day'] .display-md em,
+:root[data-mode='day'] .display-sm em,
+:root[data-mode='day'] .serif-accent {
+  color: #9a6e10;
+}
+
+:root[data-mode='day'] .gold-shimmer,
+:root[data-mode='day'] .footer-lead-heading em,
+:root[data-mode='day'] .final-cta-band h2 em,
+:root[data-mode='day'] .home-hero-title em,
+:root[data-mode='day'] .page-hero h1 em {
+  background: linear-gradient(120deg, #b8861a 0%, #8a5f08 50%, #c99722 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons on Day */
+:root[data-mode='day'] .btn-gold {
+  background: linear-gradient(135deg, #f5cb57 0%, #d4a52d 55%, #b8861a 100%);
+  color: #0b0905;
+  border-color: rgba(154, 110, 16, 0.4);
+  box-shadow: 0 8px 22px rgba(184, 134, 26, 0.24),
+    inset 0 1px 0 rgba(255, 248, 222, 0.72);
+}
+
+:root[data-mode='day'] .btn-outline {
+  background: #ffffff;
+  border-color: rgba(154, 110, 16, 0.42);
+  color: #15120d;
+  box-shadow: 0 4px 16px rgba(21, 18, 13, 0.06);
+}
+
+:root[data-mode='day'] .btn-outline:hover {
+  background: #faf5e8;
+  border-color: #9a6e10;
+  color: #7c5607;
+}
+
+/* Heroes & Sections on Day */
+:root[data-mode='day'] .home-hero,
+:root[data-mode='day'] .lux-hero-surface,
+:root[data-mode='day'] .explore-page-hero,
+:root[data-mode='day'] .services-page-hero,
+:root[data-mode='day'] .app-hero-section {
+  background: radial-gradient(ellipse 64% 52% at 72% 24%, rgba(212, 165, 45, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, #faf7f0 0%, #ffffff 100%);
+  border-bottom-color: rgba(21, 18, 13, 0.08);
+}
+
+:root[data-mode='day'] .home-intro-section,
+:root[data-mode='day'] .home-salons-section,
+:root[data-mode='day'] .home-services-section,
+:root[data-mode='day'] .home-story-section,
+:root[data-mode='day'] .home-reviews-section,
+:root[data-mode='day'] .lux-glow-section,
+:root[data-mode='day'] .lux-glow-section-alt,
+:root[data-mode='day'] .explore-results-section,
+:root[data-mode='day'] .services-menu-section {
+  background: #ffffff;
+}
+
+:root[data-mode='day'] .surface-secondary,
+:root[data-mode='day'] .home-intro-section,
+:root[data-mode='day'] .home-reviews-section,
+:root[data-mode='day'] .lux-glow-section-alt {
+  background: linear-gradient(180deg, #faf7f0 0%, #f5f0e5 100%);
+  border-color: rgba(21, 18, 13, 0.07);
+}
+
+:root[data-mode='day'] .home-services-section {
+  background: #ffffff;
+  border-top-color: rgba(154, 110, 16, 0.22);
+  border-bottom-color: rgba(154, 110, 16, 0.18);
+}
+
+:root[data-mode='day'] .home-services-section::before {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(154, 110, 16, 0.06) 0px,
+    rgba(154, 110, 16, 0.06) 1px,
+    transparent 1px,
+    transparent 26px
+  );
+}
+
+:root[data-mode='day'] .home-services-section::after {
+  background: radial-gradient(
+    ellipse 56% 42% at 50% 58%,
+    rgba(212, 165, 45, 0.09) 0%,
+    transparent 74%
+  );
+}
+
+:root[data-mode='day'] .hero-3d-floor {
+  background-image: linear-gradient(rgba(154, 110, 16, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 110, 16, 0.14) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+:root[data-mode='day'] .hero-3d-orb {
+  opacity: 0.25;
+}
+
+:root[data-mode='day'] .home-intro-ambient,
+:root[data-mode='day'] .home-salons-ambient,
+:root[data-mode='day'] .home-story-ambient,
+:root[data-mode='day'] .explore-hero-ambient,
+:root[data-mode='day'] .explore-results-ambient,
+:root[data-mode='day'] .app-hero-ambient {
+  opacity: 0.4;
+}
+
+:root[data-mode='day'] .home-hero-lead,
+:root[data-mode='day'] .lead-copy,
+:root[data-mode='day'] .body-copy,
+:root[data-mode='day'] .section-head-note,
+:root[data-mode='day'] .home-intro-lead,
+:root[data-mode='day'] .hero-index-bar,
+:root[data-mode='day'] .home-hero-strip,
+:root[data-mode='day'] .service-menu-sub,
+:root[data-mode='day'] .service-menu-hint,
+:root[data-mode='day'] .service-row-name,
+:root[data-mode='day'] .home-service-card-body p,
+:root[data-mode='day'] .final-cta-band p,
+:root[data-mode='day'] .owner-checklist li,
+:root[data-mode='day'] .review-quote,
+:root[data-mode='day'] .legal-section p,
+:root[data-mode='day'] .legal-section li,
+:root[data-mode='day'] .faq-answer,
+:root[data-mode='day'] .app-notice-bar {
+  color: #423c32;
+}
+
+:root[data-mode='day'] .home-service-card-body h3,
+:root[data-mode='day'] .review-author-info b,
+:root[data-mode='day'] .verified-profile-area,
+:root[data-mode='day'] .verified-profile-rating,
+:root[data-mode='day'] .app-callout b,
+:root[data-mode='day'] .float-rating-row,
+:root[data-mode='day'] .float-live-label,
+:root[data-mode='day'] .explore-field-inner label {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .review-author-info small {
+  color: #6c6354;
+}
+
+:root[data-mode='day'] .review-avatar {
+  background: linear-gradient(145deg, rgba(184, 134, 26, 0.2) 0%, rgba(184, 134, 26, 0.08) 100%);
+  border-color: rgba(154, 110, 16, 0.56);
+  color: #7c5607;
+  box-shadow: 0 4px 12px rgba(21, 18, 13, 0.08);
+}
+
+:root[data-mode='day'] .home-service-card-footer {
+  border-top-color: rgba(21, 18, 13, 0.1);
+}
+
+:root[data-mode='day'] .home-service-circle {
+  background: rgba(184, 134, 26, 0.1);
+  border-color: rgba(154, 110, 16, 0.36);
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .map-frame-wrap {
+  background: #f5f0e5;
+}
+
+/* Cards & Panels on Day */
+:root[data-mode='day'] .home-stat-card,
+:root[data-mode='day'] .home-service-card,
+:root[data-mode='day'] .review-card,
+:root[data-mode='day'] .editorial-feature-card,
+:root[data-mode='day'] .step-card,
+:root[data-mode='day'] .profile-four-item,
+:root[data-mode='day'] .vision-card,
+:root[data-mode='day'] .service-menu-card,
+:root[data-mode='day'] .form-panel,
+:root[data-mode='day'] .explore-search-bar,
+:root[data-mode='day'] .services-filter-dock,
+:root[data-mode='day'] .india-map-panel,
+:root[data-mode='day'] .map-section-card,
+:root[data-mode='day'] .direct-channel-card,
+:root[data-mode='day'] .contact-detail-block,
+:root[data-mode='day'] .verified-profile-card,
+:root[data-mode='day'] .final-cta-band,
+:root[data-mode='day'] .footer-lead-bar,
+:root[data-mode='day'] .gold-select-menu,
+:root[data-mode='day'] .booking-modal,
+:root[data-mode='day'] .app-highlight-card,
+:root[data-mode='day'] .help-jump-card,
+:root[data-mode='day'] .reviews-hero-summary,
+:root[data-mode='day'] .app-notice-bar,
+:root[data-mode='day'] .services-mini-stat,
+:root[data-mode='day'] .empty-state-box {
+  background: linear-gradient(160deg, #ffffff 0%, #faf6ee 100%);
+  border-color: rgba(184, 134, 26, 0.3);
+  color: #15120d;
+  box-shadow: 0 14px 36px rgba(21, 18, 13, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-mode='day'] .home-stat-card-live,
+:root[data-mode='day'] .vision-card.live {
+  background: linear-gradient(150deg, #fffdf7 0%, #f5ebd2 100%);
+  border-color: rgba(154, 110, 16, 0.48);
+}
+
+:root[data-mode='day'] .direct-channel-card:hover,
+:root[data-mode='day'] .contact-detail-block:hover {
+  background: linear-gradient(160deg, #fffdf7 0%, #f5ebd2 100%);
+  border-color: rgba(154, 110, 16, 0.56);
+}
+
+:root[data-mode='day'] .contact-detail-label {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .contact-detail-note {
+  color: #6c6354;
+}
+
+:root[data-mode='day'] .contact-detail-value:hover {
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .home-float-card,
+:root[data-mode='day'] .story-3d-chip,
+:root[data-mode='day'] .hero-feature-chip,
+:root[data-mode='day'] .app-callout {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(154, 110, 16, 0.42);
+  color: #15120d;
+  box-shadow: 0 14px 30px rgba(21, 18, 13, 0.14);
+}
+
+:root[data-mode='day'] .home-float-card strong,
+:root[data-mode='day'] .home-float-availability strong,
+:root[data-mode='day'] .home-float-availability b,
+:root[data-mode='day'] .home-float-caption b,
+:root[data-mode='day'] .story-3d-chip b,
+:root[data-mode='day'] .hero-feature-chip b,
+:root[data-mode='day'] .app-callout b,
+:root[data-mode='day'] .review-author b,
+:root[data-mode='day'] .india-readout-copy b,
+:root[data-mode='day'] .verified-profile-card h3,
+:root[data-mode='day'] .contact-detail-value,
+:root[data-mode='day'] .home-stat-num,
+:root[data-mode='day'] .services-mini-stat strong {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .home-float-card small,
+:root[data-mode='day'] .home-float-availability small,
+:root[data-mode='day'] .home-float-caption small,
+:root[data-mode='day'] .story-3d-chip small,
+:root[data-mode='day'] .hero-feature-chip small,
+:root[data-mode='day'] .app-callout small,
+:root[data-mode='day'] .home-stat-label,
+:root[data-mode='day'] .india-readout-copy small,
+:root[data-mode='day'] .category-list-clean li {
+  color: #4f483b;
+}
+
+:root[data-mode='day'] .home-float-availability strong {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .home-service-card-num,
+:root[data-mode='day'] .service-menu-num,
+:root[data-mode='day'] .coming-next-num {
+  color: rgba(154, 110, 16, 0.42);
+}
+
+:root[data-mode='day'] .home-service-count,
+:root[data-mode='day'] .explore-count-pill,
+:root[data-mode='day'] .coming-next-badge,
+:root[data-mode='day'] .india-hub-live-chip,
+:root[data-mode='day'] .india-readout-badge,
+:root[data-mode='day'] .lux-tag,
+:root[data-mode='day'] .lux-tag.gold,
+:root[data-mode='day'] .review-rating-pill,
+:root[data-mode='day'] .review-verified-pill,
+:root[data-mode='day'] .verified-tags span,
+:root[data-mode='day'] .explore-filter-tag,
+:root[data-mode='day'] .hero-eyebrow-pill,
+:root[data-mode='day'] .final-cta-band .eyebrow {
+  background: rgba(184, 134, 26, 0.1);
+  border-color: rgba(154, 110, 16, 0.34);
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .explore-area-pill,
+:root[data-mode='day'] .filter-tab,
+:root[data-mode='day'] .services-dock-tab,
+:root[data-mode='day'] .contact-social-pill {
+  background: #ffffff;
+  border-color: rgba(21, 18, 13, 0.14);
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .explore-area-pill:hover,
+:root[data-mode='day'] .filter-tab:hover,
+:root[data-mode='day'] .services-dock-tab:hover,
+:root[data-mode='day'] .contact-social-pill:hover {
+  border-color: #9a6e10;
+  color: #7c5607;
+  background: #faf5e8;
+}
+
+:root[data-mode='day'] .explore-area-pill.active,
+:root[data-mode='day'] .filter-tab.active,
+:root[data-mode='day'] .services-dock-tab.active {
+  background: linear-gradient(135deg, #f5cb57 0%, #d4a52d 100%);
+  color: #080704;
+  border-color: rgba(154, 110, 16, 0.45);
+}
+
+/* Search Dock, Inputs & Dropdowns on Day */
+:root[data-mode='day'] .explore-field,
+:root[data-mode='day'] .lux-field input,
+:root[data-mode='day'] .lux-textarea,
+:root[data-mode='day'] .faq-search-wrap,
+:root[data-mode='day'] .gold-select-wrap.variant-field .gold-select-trigger,
+:root[data-mode='day'] .gold-select-wrap.variant-field .gold-select-trigger:hover,
+:root[data-mode='day'] .gold-select-wrap.variant-field.open .gold-select-trigger,
+:root[data-mode='day'] .slot-btn,
+:root[data-mode='day'] .india-hub-readout {
+  background: #faf8f3;
+  border-color: rgba(21, 18, 13, 0.16);
+  color: #15120d;
+}
+
+:root[data-mode='day'] .gold-select-trigger,
+:root[data-mode='day'] .gold-select-value,
+:root[data-mode='day'] .explore-field input {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .gold-select-chevron {
+  color: #9a6e10;
+}
+
+:root[data-mode='day'] .india-hub-readout.is-live {
+  background: linear-gradient(90deg, rgba(212, 165, 45, 0.16) 0%, #faf8f3 100%);
+  border-color: rgba(154, 110, 16, 0.42);
+}
+
+:root[data-mode='day'] .explore-field label,
+:root[data-mode='day'] .lux-field label {
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .explore-field input::placeholder,
+:root[data-mode='day'] .lux-field input::placeholder,
+:root[data-mode='day'] .lux-textarea::placeholder,
+:root[data-mode='day'] .faq-search-wrap input::placeholder {
+  color: #827968;
+}
+
+:root[data-mode='day'] .gold-select-option {
+  color: #2f2a22;
+}
+
+:root[data-mode='day'] .gold-select-option:hover,
+:root[data-mode='day'] .gold-select-option.selected {
+  background: rgba(184, 134, 26, 0.14);
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .slot-btn.selected {
+  background: rgba(184, 134, 26, 0.18);
+  border-color: #9a6e10;
+  color: #15120d;
+}
+
+:root[data-mode='day'] .service-price-row:hover {
+  background: rgba(184, 134, 26, 0.08);
+}
+
+:root[data-mode='day'] .service-row-leader {
+  border-bottom-color: rgba(154, 110, 16, 0.25);
+}
+
+:root[data-mode='day'] .service-row-price {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .service-row-book {
+  background: rgba(184, 134, 26, 0.12);
+  color: #7c5607;
+  border-color: rgba(154, 110, 16, 0.35);
+}
+
+:root[data-mode='day'] .lux-table {
+  background: #ffffff;
+}
+
+:root[data-mode='day'] .lux-table th {
+  background: #f5f0e5;
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .lux-table td {
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .faq-trigger {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .modal-backdrop {
+  background-color: rgba(21, 18, 13, 0.56);
+}
+
+:root[data-mode='day'] .modal-close {
+  color: #15120d;
+  border-color: rgba(21, 18, 13, 0.18);
+}
+
+:root[data-mode='day'] .toast-banner {
+  background: #15120d;
+  color: #ffe49a;
+}
+
+/* Salon Poster Cards keep crisp white text over dark photographic scrim */
+:root[data-mode='day'] .salon-poster-card {
+  border-color: rgba(184, 134, 26, 0.36);
+  box-shadow: 0 18px 40px rgba(21, 18, 13, 0.16);
+}
+
+:root[data-mode='day'] .salon-poster-status {
+  background-color: rgba(10, 9, 7, 0.78);
+  color: #ffe49a;
+}
+
+:root[data-mode='day'] .salon-poster-title,
+:root[data-mode='day'] .salon-poster-area,
+:root[data-mode='day'] .salon-poster-next,
+:root[data-mode='day'] .salon-poster-tags span,
+:root[data-mode='day'] .salon-card-btn {
+  color: #ffffff;
+}
+
+:root[data-mode='day'] .salon-poster-price strong {
+  color: #ffe49a;
+}
+
+:root[data-mode='day'] .salon-poster-rating {
+  background-color: #f5cb57;
+  color: #050505;
+}
+
+/* Footer on Day */
+:root[data-mode='day'] .site-footer {
+  background: linear-gradient(180deg, #faf7f0 0%, #f3eee2 100%);
+}
+
+:root[data-mode='day'] .site-footer::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 134, 26, 0.35) 18%,
+    rgba(154, 110, 16, 0.8) 50%,
+    rgba(184, 134, 26, 0.35) 82%,
+    transparent 100%
+  );
+}
+
+:root[data-mode='day'] .footer-backdrop {
+  background-image: radial-gradient(
+      ellipse 70% 42% at 50% 0%,
+      rgba(212, 165, 45, 0.14) 0%,
+      transparent 75%
+    ),
+    radial-gradient(rgba(154, 110, 16, 0.16) 1px, transparent 1px);
+}
+
+:root[data-mode='day'] .footer-lead-heading {
+  color: #15120d;
+}
+
+:root[data-mode='day'] .footer-location-pill {
+  background: rgba(184, 134, 26, 0.08);
+  border-color: rgba(154, 110, 16, 0.3);
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .footer-socials {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 235, 0.94) 0%,
+    rgba(240, 233, 218, 0.9) 100%
+  );
+  border-color: rgba(154, 110, 16, 0.24);
+  box-shadow: 0 6px 16px rgba(21, 18, 13, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+:root[data-mode='day'] .social-icon-btn {
+  border-color: rgba(21, 18, 13, 0.14);
+  box-shadow: 0 3px 10px rgba(21, 18, 13, 0.14);
+}
+
+:root[data-mode='day'] .social-icon-btn:hover {
+  border-color: rgba(21, 18, 13, 0.28);
+}
+
+:root[data-mode='day'] .footer-col h4 {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .footer-col a,
+:root[data-mode='day'] .footer-col .footer-contact-link {
+  color: #463f34;
+}
+
+:root[data-mode='day'] .footer-col a:hover {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .footer-disclaimer-pill {
+  background: rgba(21, 18, 13, 0.04);
+  border-color: rgba(21, 18, 13, 0.1);
+  color: #5a5245;
+}
+
+:root[data-mode='day'] .footer-top-btn {
+  background: #ffffff;
+  border-color: rgba(154, 110, 16, 0.42);
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .footer-top-btn:hover {
+  background: #faf5e8;
+  color: #15120d;
+}
+
+:root[data-mode='day'] .floating-wa-bezel {
+  border-color: rgba(154, 110, 16, 0.65);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.18) 75%, transparent 100%);
+  box-shadow: 0 10px 24px rgba(21, 18, 13, 0.16);
+}
