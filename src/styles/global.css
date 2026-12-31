@@ -2500,6 +2500,10 @@
     display: none;
   }
 
+  .topline-location {
+    white-space: nowrap;
+  }
+
   .section-head {
     flex-direction: column;
     align-items: flex-start;
@@ -2585,16 +2589,23 @@
     right: 14px;
   }
 
+  .topline-location {
+    display: none;
+  }
+
   .topline-inner {
     font-size: 9.5px;
     letter-spacing: 0.06em;
     flex-wrap: nowrap;
+    justify-content: center;
     gap: 8px;
   }
 
   .topline-live-badge {
-    padding: 3px 9px 3px 7px;
+    padding: 3px 11px 3px 8px;
     gap: 6px;
+    max-width: 100%;
+    white-space: nowrap;
   }
 
   .topline-live-tag {
@@ -2735,14 +2746,6 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #f4efe3;
-  }
-
-  .topline-location {
-    display: none;
-  }
-
-  .topline-inner {
-    justify-content: center;
   }
 
   .btn {

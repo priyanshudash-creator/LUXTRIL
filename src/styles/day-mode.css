@@ -461,6 +461,19 @@
   color: #7c5607;
 }
 
+@media (max-width: 640px) {
+  :root[data-mode='day'] .home-hero-strip {
+    background: #faf6ee;
+    border-color: rgba(154, 110, 16, 0.24);
+  }
+
+  :root[data-mode='day'] .dedicated-links-row .text-link {
+    background: #faf6ee;
+    border-color: rgba(154, 110, 16, 0.3);
+    color: #15120d;
+  }
+}
+
 :root[data-mode='day'] .map-frame-wrap {
   background: #f5f0e5;
 }
