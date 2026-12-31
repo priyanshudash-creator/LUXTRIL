@@ -1,0 +1,376 @@
+/* =========================================================================
+   LUXTRIL OPENING INTRO SPLASH (Night Black & Gold / Day Ivory & Gold)
+   Plays once per browser session; skipped automatically for reduced-motion.
+   ========================================================================= */
+.lux-intro {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px 20px;
+  overflow: hidden;
+  background-color: #050505;
+  color: #ffffff;
+  transition: opacity 0.54s var(--ease), transform 0.54s var(--ease);
+}
+
+.lux-intro.is-exiting {
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+}
+
+.lux-intro-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      ellipse 56% 48% at 50% 42%,
+      rgba(212, 165, 45, 0.16) 0%,
+      rgba(212, 165, 45, 0.04) 44%,
+      transparent 74%
+    ),
+    radial-gradient(rgba(212, 165, 45, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #0b0905 0%, #050505 55%, #040403 100%);
+  background-size: 100% 100%, 34px 34px, 100% 100%;
+}
+
+.lux-intro-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 72% 72% at 50% 50%,
+    transparent 35%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+.lux-intro-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+}
+
+.lux-intro-emblem {
+  position: relative;
+  width: clamp(96px, 24vw, 138px);
+  height: clamp(96px, 24vw, 138px);
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(18px, 4.5vw, 26px);
+  animation: introLogoPop 0.75s var(--ease) both;
+}
+
+.lux-intro-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lux-intro-ring-outer {
+  inset: 0;
+  border: 1px dashed rgba(245, 203, 87, 0.34);
+  animation: introOrbit 14s linear infinite;
+}
+
+.lux-intro-ring-inner {
+  inset: 8px;
+  border: 1px solid rgba(212, 165, 45, 0.24);
+  box-shadow: 0 0 38px rgba(212, 165, 45, 0.22);
+}
+
+.lux-intro-logo {
+  position: relative;
+  z-index: 1;
+  width: clamp(82px, 19vw, 108px);
+  height: clamp(82px, 19vw, 108px);
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 22px rgba(245, 203, 87, 0.26));
+}
+
+.lux-intro-kicker {
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 2.4vw, 10px);
+  font-weight: 700;
+  letter-spacing: clamp(0.2em, 2vw, 0.32em);
+  text-indent: clamp(0.2em, 2vw, 0.32em);
+  text-transform: uppercase;
+  color: rgba(255, 228, 154, 0.78);
+  margin-bottom: 8px;
+  animation: introFadeUp 0.65s var(--ease) 0.16s both;
+}
+
+.lux-intro-wordmark {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 10.2vw, 4.65rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: clamp(0.14em, 1.8vw, 0.22em);
+  text-indent: clamp(0.14em, 1.8vw, 0.22em);
+  background: linear-gradient(
+    115deg,
+    #fff4d4 0%,
+    #f5cb57 34%,
+    #ffffff 52%,
+    #d4a52d 76%,
+    #ffe49a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: introFadeUp 0.7s var(--ease) 0.26s both,
+    introGoldSweep 2.4s ease-in-out 0.3s infinite alternate;
+}
+
+.lux-intro-rule {
+  width: min(210px, 60vw);
+  height: 1px;
+  margin: 18px 0 16px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(245, 203, 87, 0.85) 50%,
+    transparent 100%
+  );
+  transform-origin: center;
+  animation: introRuleDraw 0.75s var(--ease) 0.42s both;
+}
+
+.lux-intro-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 2.5vw, 11px);
+  font-weight: 600;
+  letter-spacing: clamp(0.13em, 1.9vw, 0.26em);
+  text-indent: clamp(0.13em, 1.9vw, 0.26em);
+  text-transform: uppercase;
+  color: rgba(244, 239, 227, 0.88);
+  margin: 0 0 8px;
+  animation: introFadeUp 0.65s var(--ease) 0.56s both;
+}
+
+.lux-intro-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3.8vw, 1.38rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--gold-champagne);
+  margin: 0;
+  animation: introFadeUp 0.65s var(--ease) 0.7s both;
+}
+
+.lux-intro-skip {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(26px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(212, 165, 45, 0.42);
+  background: rgba(14, 12, 8, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--gold-champagne);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color var(--transition), background var(--transition),
+    color var(--transition), transform var(--transition);
+  animation: introFadeUp 0.55s var(--ease) 0.85s both;
+}
+
+.lux-intro-skip:hover {
+  border-color: var(--gold-bright);
+  background: rgba(212, 165, 45, 0.18);
+  color: #fff6d6;
+  transform: translateY(-1px);
+}
+
+.lux-intro-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 3;
+  overflow: hidden;
+}
+
+.lux-intro-progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #8a6416 0%, #d4a52d 55%, #ffe49a 100%);
+  box-shadow: 0 0 14px rgba(245, 203, 87, 0.65);
+  animation: introProgress 2.55s cubic-bezier(0.25, 0.6, 0.35, 1) forwards;
+}
+
+/* --- Day Mode Intro Harmony --- */
+:root[data-mode='day'] .lux-intro {
+  background-color: #faf7f0;
+  color: #15120d;
+}
+
+:root[data-mode='day'] .lux-intro-bg {
+  background: radial-gradient(
+      ellipse 58% 48% at 50% 42%,
+      rgba(212, 165, 45, 0.18) 0%,
+      rgba(212, 165, 45, 0.05) 45%,
+      transparent 75%
+    ),
+    radial-gradient(rgba(154, 110, 16, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #faf7f0 0%, #ffffff 55%, #f5efe2 100%);
+  background-size: 100% 100%, 34px 34px, 100% 100%;
+}
+
+:root[data-mode='day'] .lux-intro-vignette {
+  background: radial-gradient(
+    ellipse 76% 76% at 50% 50%,
+    transparent 40%,
+    rgba(212, 195, 158, 0.28) 100%
+  );
+}
+
+:root[data-mode='day'] .lux-intro-kicker {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .lux-intro-wordmark {
+  background: linear-gradient(115deg, #15120d 0%, #8a5f08 42%, #15120d 72%, #b8861a 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+:root[data-mode='day'] .lux-intro-tagline {
+  color: #3f392f;
+}
+
+:root[data-mode='day'] .lux-intro-sub {
+  color: #8a5f08;
+}
+
+:root[data-mode='day'] .lux-intro-skip {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(154, 110, 16, 0.42);
+  color: #7c5607;
+}
+
+:root[data-mode='day'] .lux-intro-skip:hover {
+  background: #faf5e8;
+  color: #15120d;
+}
+
+:root[data-mode='day'] .lux-intro-progress {
+  background: rgba(21, 18, 13, 0.08);
+}
+
+@keyframes introLogoPop {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes introFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introRuleDraw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes introGoldSweep {
+  from {
+    background-position: 0% center;
+  }
+  to {
+    background-position: 100% center;
+  }
+}
+
+@media (max-width: 480px) {
+  .lux-intro {
+    padding: 20px 18px 88px;
+  }
+
+  .lux-intro-logo {
+    width: clamp(76px, 21vw, 96px);
+    height: clamp(76px, 21vw, 96px);
+  }
+
+  .lux-intro-skip {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .lux-intro-skip:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-intro {
+    display: none;
+  }
+}

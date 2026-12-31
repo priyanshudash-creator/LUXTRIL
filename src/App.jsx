@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
 import FloatingChat from './components/FloatingChat';
+import IntroSplash from './components/IntroSplash';
 
 import HomePage from './pages/HomePage';
 import ExplorePage from './pages/ExplorePage';
@@ -37,6 +38,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <BookingProvider>
+        <IntroSplash />
         <div className="site-shell">
           <Navbar />
           <main className="site-main">
